@@ -1,0 +1,22 @@
+# Full-resolution originals (not used by the site; kept local)
+assets/images/*.jpg
+assets/images/*.jpeg
+assets/images/*.png
+!assets/images/web/
+
+# Build output (regenerate with: node build.js)
+dist/
+
+# Old-build leftovers
+_original_mobirise/
+apw.html
+project.mobirise
+
+# Tooling / agent state
+.claude/
+.gemini/
+.gstack/
+.impeccable/
+.taste-skill/
+.DS_Store
+Thumbs.db
