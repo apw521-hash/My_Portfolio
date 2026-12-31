@@ -37,7 +37,8 @@ for (const page of pages) {
 
   for (const ref of refs) {
     if (!ref || /^(https?:|mailto:|data:|#)/.test(ref)) continue;
-    wanted.add(ref.replace(/^\.\//, ''));
+    // drop #section and ?query so "index.html#work" resolves to the file
+    wanted.add(ref.replace(/^\.\//, '').split(/[#?]/)[0]);
   }
 }
 
