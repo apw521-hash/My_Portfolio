@@ -30,7 +30,7 @@ Two skins from one set of CSS custom properties, defined at the top of
 overrides. A single section can go dark inside a light page with
 `class="band-dark"` — that's how the photography teaser on the home page works.
 
-- **Type** — Bricolage Grotesque for headings, Instrument Sans for body. Sizes are `clamp()`, so
+- **Type** — Newsreader for headings, Instrument Sans for body. Sizes are `clamp()`, so
   they scale with the viewport instead of stepping at breakpoints.
 - **Accent** — `#c4265e`, sampled from the crimson→violet APW monogram. Lifted
   to `#ee6188` on dark for contrast. The full gradient appears only in the small
@@ -44,11 +44,9 @@ overrides. A single section can go dark inside a light page with
     `.frame`; `data-spot` cards get a cursor-following light;
   - `data-timeline` draws the career rail as you scroll; a gradient progress
     hairline tracks page scroll; the hero has one drifting glow;
-  - the home page's photo section is a pinned stage: photos wipe over each other
-    as you scroll (`data-featured`, captions live in each `<figcaption>`);
-  - "Systems in practice" has a self-drawing flow, a sample dashboard whose bars
-    grow in, and a before/after slider (`data-ba`, keyboard operable) — all
-    labelled illustrative, so edit their wording to match your real work;
+  - home page sections share the `.ed` layout (heading column plus content);
+    projects, journal posts and career entries are plain HTML in `index.html`,
+    so add a new journal post by copying a `.post` block;
   - page-to-page navigation is a camera-shutter iris (View Transitions, Chromium
     only) and the gallery lightbox opens from the photo you clicked.
   Everything switches off under `prefers-reduced-motion`, and with JS disabled
