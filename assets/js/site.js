@@ -324,6 +324,16 @@
       ? MAIL_USER !== 'YOUR_ADDRESS' && MAIL_HOST !== 'YOUR_DOMAIN'
       : !/YOUR_FORM_ID|YOUR_ALIAS|^$/.test(form.getAttribute('action') || '');
 
+    // The address is put together here, so it stays out of the page source.
+    var fallback = form.querySelector('[data-mail-fallback]');
+    if (fallback && usingMailto && configured) {
+      var address = MAIL_USER + '@' + MAIL_HOST;
+      var mail = fallback.querySelector('a');
+      mail.href = 'mailto:' + address;
+      mail.textContent = address;
+      fallback.hidden = false;
+    }
+
     var say = function (message, state) {
       status.hidden = false;
       status.innerHTML = message;

@@ -3,7 +3,7 @@
  *
  * Rather than an exclude list (which silently ships whatever you forget to
  * exclude), this walks the three HTML pages, collects every local reference
- * they actually make — src, href, srcset, data-full — and copies only those.
+ * they actually make — src, href, srcset, data-full, og:image — and copies only those.
  * Anything the site does not ask for cannot end up published.
  *
  *   node build.js
@@ -31,6 +31,8 @@ for (const page of pages) {
 
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) refs.add(m[1]);
   for (const m of html.matchAll(/data-full="([^"]+)"/g)) refs.add(m[1]);
+  // share images use full addresses, so turn them back into local paths
+  for (const m of html.matchAll(/property="og:image" content="https:\/\/andreypw\.heygift\.my\.id\/([^"]+)"/g)) refs.add(m[1]);
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) {
     m[1].split(',').forEach((p) => refs.add(p.trim().split(/\s+/)[0]));
   }

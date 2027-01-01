@@ -12,7 +12,10 @@
 <meta property="og:title" content="Yard gate pass: a case study — Andrey Prasetyo Wibowo">
 <meta property="og:description" content="How a logistics yard tracks every truck visit: one record, one status, a screen for each role and a document filed at Gate Out.">
 <meta property="og:url" content="https://andreypw.heygift.my.id/gatepass.html">
-<meta property="og:image" content="https://andreypw.heygift.my.id/assets/images/web/dsc-2527-900.jpg">
+<meta property="og:image" content="https://andreypw.heygift.my.id/assets/images/web/share-gatepass.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drawing of a logistics yard with seven numbered gate pass steps">
 <meta name="twitter:card" content="summary_large_image">
 
 <script>
@@ -105,9 +108,9 @@ document.documentElement.setAttribute('data-theme',t)})();
         <figure class="dash">
           <div class="dash__head"><strong>Yard live</strong><span>Today · refreshes every minute</span></div>
           <div class="dash__body">
-            <div class="dash__tiles"><div class="dash__tile"><span>Total</span><strong data-k="total">42</strong><small>registered</small></div><div class="dash__tile"><span>Gate out</span><strong data-k="out">31</strong><small>left the yard</small></div><div class="dash__tile"><span>Parking</span><strong data-k="parking">5%</strong><small data-k="slots">5 of 100 slots</small></div><div class="dash__tile"><span>Over 6 h</span><strong>1</strong><small>needs attention</small></div></div>
-            <div class="dash__tiles"><div class="dash__tile"><span>Gate in</span><strong data-k="gatein">5</strong><small>waiting for a dock</small></div><div class="dash__tile"><span>Dock in</span><strong data-k="dockin">3</strong><small>loading or unloading</small></div><div class="dash__tile"><span>Dock out</span><strong data-k="dockout">2</strong><small data-k="doc">and 1 in Document</small></div><div class="dash__tile"><span>In yard</span><strong data-k="yard">11</strong><small>right now</small></div></div>
-            <table><thead><tr><th>Vehicle</th><th>Stage</th><th>Waiting</th></tr></thead><tbody><tr class="dash__me"><td>GP 2027 XX</td><td data-k="stage">New</td><td><i class="dot dot--ok"></i><span data-k="wait">0 m</span></td></tr><tr><td>AA 1234 XX</td><td>Gate in</td><td><i class="dot dot--late"></i>6 h 20 m</td></tr><tr><td>BB 5678 YY</td><td>Gate in</td><td><i class="dot dot--warn"></i>3 h 45 m</td></tr><tr><td>CC 9012 ZZ</td><td>Dock in</td><td><i class="dot dot--ok"></i>1 h 10 m</td></tr></tbody></table>
+            <div class="dash__tiles"><div class="dash__tile"><span>Total</span><strong data-k="total">42</strong><small>registered</small></div><div class="dash__tile"><span>Gate Out</span><strong data-k="out">31</strong><small>left the yard</small></div><div class="dash__tile"><span>Parking</span><strong data-k="parking">5%</strong><small data-k="slots">5 of 100 slots</small></div><div class="dash__tile"><span>Over 6 h</span><strong>1</strong><small>needs attention</small></div></div>
+            <div class="dash__tiles"><div class="dash__tile"><span>Gate In</span><strong data-k="gatein">5</strong><small>waiting for a dock</small></div><div class="dash__tile"><span>Dock In</span><strong data-k="dockin">3</strong><small>loading or unloading</small></div><div class="dash__tile"><span>Dock Out</span><strong data-k="dockout">2</strong><small data-k="doc">and 1 in Document</small></div><div class="dash__tile"><span>In yard</span><strong data-k="yard">11</strong><small>right now</small></div></div>
+            <table><thead><tr><th>Vehicle</th><th>Stage</th><th>Waiting</th></tr></thead><tbody><tr class="dash__me"><td>GP 2027 XX</td><td data-k="stage">New</td><td><i class="dot dot--ok"></i><span data-k="wait">0 m</span></td></tr><tr><td>AA 1234 XX</td><td>Gate In</td><td><i class="dot dot--late"></i>6 h 20 m</td></tr><tr><td>BB 5678 YY</td><td>Gate In</td><td><i class="dot dot--warn"></i>3 h 45 m</td></tr><tr><td>CC 9012 ZZ</td><td>Dock In</td><td><i class="dot dot--ok"></i>1 h 10 m</td></tr></tbody></table>
           </div>
           <figcaption>The dashboard follows the truck: parking use, trucks at each stage and who has waited too long. Plates and numbers are made up. Green is under 3 hours, amber 3 to 6, red over 6.</figcaption>
         </figure>
@@ -119,7 +122,7 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="ed__head"><h2>One record, one status</h2></div>
       <div class="prose">
         <ol class="cs-steps">
-          <li><span class="cs-step__name">New</span><span class="cs-step__who">Security</span><span>The gatepass is opened and the checklist created.</span></li>
+          <li><span class="cs-step__name">New</span><span class="cs-step__who">Security</span><span>The gate pass is opened and the checklist created.</span></li>
           <li><span class="cs-step__name">Gate In</span><span class="cs-step__who">Security</span><span>Inspection, signature and photo, then the ticket is printed.</span></li>
           <li><span class="cs-step__name">Registration</span><span class="cs-step__who">Dock admin</span><span>A dock is assigned.</span></li>
           <li><span class="cs-step__name">Dock In</span><span class="cs-step__who">Checker</span><span>The ticket is scanned and loading or unloading starts.</span></li>
@@ -137,7 +140,7 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="prose">
         <p>In December 2026 I rebuilt the screens around who is holding the device.</p>
         <ul>
-          <li><strong>Security</strong> works on a phone or tablet at the gate, so the buttons are large. One opens a new gatepass, and a filter shows who is ready to leave.</li>
+          <li><strong>Security</strong> works on a phone or tablet at the gate, so the buttons are large. One opens a new gate pass, and a filter shows who is ready to leave.</li>
           <li><strong>Checkers</strong> work on a phone at the dock: scan the ticket or type the vehicle number, then one truck per card and one next button.</li>
           <li><strong>Admins</strong> get a table on a desktop, with the same data as cards on a small screen.</li>
         </ul>

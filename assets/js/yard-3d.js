@@ -9,7 +9,7 @@
   if (!figure || !window.matchMedia) return;
 
   var STEPS = [
-    { name: 'New', who: 'Security', time: '08:02', note: 'The truck arrives and a gatepass is opened.',
+    { name: 'New', who: 'Security', time: '08:02', note: 'The truck arrives and a gate pass is opened.',
       data: ['Vehicle number, driver, client', 'Checklist created'] },
     { name: 'Gate In', who: 'Security', time: '08:09', note: 'Inspected at the gate, then let in with a printed ticket.',
       data: ['Checklist answers', 'Signature and photo', 'Gate In time, ticket with QR code'] },

@@ -73,14 +73,14 @@ document.documentElement.setAttribute('data-theme',t)})();
   <section class="ehero">
     <div class="wrap ehero__grid">
       <div class="ehero__copy">
+        <p class="ehero__who">Andrey Prasetyo Wibowo · Technology and business systems leader</p>
         <h1>Systems by day.<br>Automation by habit.<br><span class="grad-text">Photographs by choice.</span></h1>
         <p class="ehero__value reveal" style="--i:4">Turning complex operations into practical systems, reliable data and better decisions.</p>
-        <p class="lead reveal" style="--i:4">I build the systems a business runs on, automate the repetitive parts, then write down what broke. Department head for transport, freight, MIS, procurement and FAT applications at Kamadjaja Logistics.</p>
-        <ul class="chips reveal" style="--i:5">
-          <li><a href="#work">Systems</a></li>
-          <li><a href="#approach">Automation</a></li>
-          <li><a href="#lens">Photography</a></li>
-        </ul>
+        <p class="lead reveal" style="--i:4">I build the systems a business runs on, automate the repetitive parts, then write down what broke. I lead the applications for transport, freight, MIS, procurement, finance, accounting and tax at a logistics company in Indonesia.</p>
+        <div class="ehero__cta reveal" style="--i:5">
+          <a class="btn btn--primary" href="#work">See my work</a>
+          <a class="btn btn--ghost" href="contact.html">Get in touch</a>
+        </div>
         <p class="ehero__place reveal" style="--i:6">Surabaya, Indonesia</p>
       </div>
 
@@ -115,36 +115,31 @@ document.documentElement.setAttribute('data-theme',t)})();
       </div>
       <div class="works">
         <article class="work work--case reveal" style="--i:0">
-          <div class="work__visual work__visual--logo"><img src="assets/images/microsoft-power-bi-streamline-svg-logos.png" alt="" width="64" height="64" loading="lazy"></div>
+          <div class="work__visual mini" aria-hidden="true">
+            <div class="mini__head">Outstanding orders<span>Sample</span></div>
+            <div class="mini__tiles"><b>18<small>open</small></b><b>6<small>due today</small></b><b>3<small>overdue</small></b></div>
+            <div class="mini__bars"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:75%"></i><i style="--h:92%"></i><i style="--h:33%"></i><i style="--h:18%"></i></div>
+          </div>
           <h3><a class="work__link" href="reporting.html">Company reporting platform</a></h3>
-          <p>Power BI, Metabase and data feeds. Read the case study.</p>
-          <dl class="case">
-            <div><dt>Problem</dt><dd>The business needed to read its own numbers without waiting on manual reports.</dd></div>
-            <div><dt>Built</dt><dd>n8n pipelines into one PostgreSQL layer, a reusable DAX measure library, embedded dashboards, self-serve training and refresh monitoring.</dd></div>
-            <div><dt>Result</dt><dd>Fewer report requests, less to maintain, and business units read their own numbers.</dd></div>
-          </dl>
+          <p>One PostgreSQL data layer for Power BI, Metabase and self-service data.</p>
+          <p class="work__result">Fewer report requests and less to maintain.</p>
           <span class="tag">Analytics leadership</span>
         </article>
         <article class="work work--case reveal" style="--i:1">
-          <div class="work__visual work__visual--logo"><img src="assets/images/web/logomark-black-120.png" alt="" width="64" height="64" loading="lazy"></div>
+          <div class="work__visual work__visual--shot"><img src="assets/images/web/yard-scene-1200.webp" alt="" width="1200" height="750" loading="lazy"></div>
           <h3><a class="work__link" href="gatepass.html">Yard gate pass system</a></h3>
-          <p>Read the case study.</p>
-          <dl class="case">
-            <div><dt>Problem</dt><dd>A yard has to know which trucks are inside, which are waiting for a dock and for how long.</dd></div>
-            <div><dt>Built</dt><dd>One NocoBase record per truck visit, a button for each step, times stamped by workflows and a printed pass.</dd></div>
-            <div><dt>Result</dt><dd>Anyone with access can see which vehicles are on site and which step each has reached.</dd></div>
-          </dl>
+          <p>One record for every truck, from arrival to Gate Out.</p>
+          <p class="work__result">A date and time on every step.</p>
           <span class="tag">Operational digitalisation</span>
         </article>
         <article class="work work--case reveal" style="--i:2">
-          <div class="work__visual work__visual--logo"><img src="assets/images/web/n8n-logo-txt-512-120.png" alt="" width="64" height="64" loading="lazy"></div>
+          <div class="work__visual mini mini--race" aria-hidden="true">
+            <span>Before</span><i style="--w:100%">about 3 months</i>
+            <span>With the standard</span><div><i style="--w:15%"></i><strong>2 weeks</strong></div>
+          </div>
           <h3><a class="work__link" href="apps.html">One way to build apps</a></h3>
-          <p>NocoBase and n8n. Read the case study.</p>
-          <dl class="case">
-            <div><dt>Problem</dt><dd>Apps built each their own way are slow to deliver, costly and hard to hand over.</dd></div>
-            <div><dt>Built</dt><dd>A development playbook, shared services and a release checklist the team builds with.</dd></div>
-            <div><dt>Result</dt><dd>The gate pass went from about 3 months to 1 week of building and 1 week of testing.</dd></div>
-          </dl>
+          <p>A playbook and shared services for NocoBase and n8n.</p>
+          <p class="work__result">About 3 months down to 2 weeks for the gate pass.</p>
           <span class="tag">Technology strategy</span>
         </article>
         <article class="work reveal" style="--i:2">
@@ -180,7 +175,7 @@ document.documentElement.setAttribute('data-theme',t)})();
         <ol class="pipe">
           <li class="pipe__node reveal" style="--i:0">
             <img src="assets/images/1677241402-dynamics-365-crm-logo-b.png" alt="" width="300" height="300" loading="lazy">
-            <strong>Data</strong><em>Structure information and agree the metrics.</em><span>Dynamics 365 F&amp;O, PostgreSQL</span>
+            <strong>Data</strong><em>Structure information and agree the metrics.</em><span>Dynamics 365 F&amp;O</span>
           </li>
           <li class="pipe__node reveal" style="--i:1">
             <img src="assets/images/web/n8n-logo-txt-512-120.png" alt="" width="120" height="120" loading="lazy">
@@ -209,7 +204,7 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="wrap ed__grid">
       <div class="ed__head">
         <h2>Some things are better observed than explained.</h2>
-        <p class="reveal">Light, colour, composition and culling, shot on a Nikon D7500.</p>
+        <p class="reveal">Light, colour, composition and culling, mostly shot on a Nikon D7500.</p>
         <a class="link reveal" href="behind_lens.html">View the photography <svg class="btn__arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
       </div>
       <div class="strip">
@@ -266,7 +261,7 @@ document.documentElement.setAttribute('data-theme',t)})();
           <div class="job__body">
             <h3>Department Head: Transport Management, Freight Forwarding, MIS, Procurement &amp; FAT</h3>
             <span class="job__org">PT. Kamadjaja Logistics</span>
-            <p>Leading the application side where operations meet systems: keeping core applications running, replacing manual reports with automated ones, and standing up self-hosted tools when off-the-shelf does not fit. Procurement and FAT joined the scope in June 2023.</p>
+            <p>Leading the application side where operations meet systems: keeping core applications running, replacing manual reports with automated ones, and standing up self-hosted tools when off-the-shelf does not fit. Procurement joined the scope in June 2023, along with finance, accounting and tax (FAT).</p>
           </div>
         </article>
         <article class="job reveal">
@@ -290,7 +285,7 @@ document.documentElement.setAttribute('data-theme',t)})();
           <div class="job__body">
             <h3>National Data Analyst</h3>
             <span class="job__org">Pusaka Lintas Samudera</span>
-            <p>Analyzed operational and sales data to find where sales could grow and where work slowed down.</p>
+            <p>Analysed operational and sales data to find where sales could grow and where work slowed down.</p>
           </div>
         </article>
         <article class="job reveal">
