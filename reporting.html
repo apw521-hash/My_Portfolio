@@ -80,30 +80,7 @@ document.documentElement.setAttribute('data-theme',t)})();
     </div>
   </section>
 
-  <section class="ed" id="problem">
-    <div class="wrap ed__grid">
-      <div class="ed__head"><h2>The problem</h2></div>
-      <div class="prose">
-        <p>The numbers live in separate systems, among them ERP, HRMS, WMS, FMS and CRM. People need them in different ways. One wants to dig into a trend, another needs today's outstanding list, and a third wants the raw rows to rebuild in their own spreadsheet.</p>
-        <p>Answering each of these as a separate report request means a queue for the MIS team and many one-off reports to maintain. The budget was limited, and so was the team.</p>
-      </div>
-    </div>
-  </section>
-  <section class="ed" id="part">
-    <div class="wrap ed__grid">
-      <div class="ed__head"><h2>My part</h2></div>
-      <div class="prose">
-        <p>I designed and built it, and I lead the MIS team of fewer than five. I join the team's build sessions and help with day-to-day use cases, and business units are trained to read their own numbers.</p>
-        <h3>Timeline</h3>
-        <ul>
-          <li><strong>2019:</strong> Power BI becomes the company's BI layer.</li>
-          <li><strong>Early 2026:</strong> building the data warehouse begins.</li>
-          <li><strong>Late 2026:</strong> the build described here begins. It is still new.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="ed" id="flow">
+  <section class="ed case-visual" id="flow">
     <div class="wrap">
       <h2>How the data moves</h2>
       <p class="flowmap__intro">Pick what you need and follow the line.</p>
@@ -135,6 +112,25 @@ document.documentElement.setAttribute('data-theme',t)})();
         <div data-for="metabase"><h3>Metabase for quick answers</h3><p>Outstanding lists and reports that can be built quickly, and dashboards embedded in the internal application so people do not need another place to look.</p></div>
         <div data-for="feed"><h3>A data feed for people who rebuild their own</h3>
           <ol class="flowmap__steps"><li>Put the feed address into Excel or Power BI.</li><li>Sign in with the company account.</li><li>n8n checks that the report is shared with you or your role.</li><li>The current data comes back from Metabase, ready to refresh.</li></ol></div>
+      </div>
+    </div>
+  </section>
+  <section class="ed" id="problem">
+    <div class="wrap brief">
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>The numbers live in separate systems, among them ERP, HRMS, WMS, FMS and CRM. People need them in different ways. One wants to dig into a trend, another needs today's outstanding list, and a third wants the raw rows to rebuild in their own spreadsheet.</p>
+        <p>Answering each of these as a separate report request means a queue for the MIS team and many one-off reports to maintain. The budget was limited, and so was the team.</p>
+      </div>
+      <div class="prose" id="part">
+        <h2>My part</h2>
+        <p>I designed and built it, and I lead the MIS team of fewer than five. I join the team's build sessions and help with day-to-day use cases, and business units are trained to read their own numbers.</p>
+        <h3>Timeline</h3>
+        <ul>
+          <li><strong>2019:</strong> Power BI becomes the company's BI layer.</li>
+          <li><strong>Early 2026:</strong> building the data warehouse begins.</li>
+          <li><strong>Late 2026:</strong> the build described here begins. It is still new.</li>
+        </ul>
       </div>
     </div>
   </section>

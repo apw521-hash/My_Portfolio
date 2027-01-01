@@ -80,24 +80,7 @@ document.documentElement.setAttribute('data-theme',t)})();
     </div>
   </section>
 
-  <section class="ed" id="problem">
-    <div class="wrap ed__grid">
-      <div class="ed__head"><h2>The problem</h2></div>
-      <div class="prose">
-        <p>A truck arrives. Someone at the gate lets it in, someone assigns a dock, someone loads or unloads it and someone lets it out. At any moment the yard needs three answers: which trucks are inside, which are waiting for a dock, and how long each has been there.</p>
-        <p>The goal was one record per visit that every role could update, with a time on every step.</p>
-      </div>
-    </div>
-  </section>
-  <section class="ed" id="part">
-    <div class="wrap ed__grid">
-      <div class="ed__head"><h2>My part</h2></div>
-      <div class="prose">
-        <p>I designed it, built it and led the implementation, working with Claude Code. It is in daily use at one site and is now spreading to others.</p>
-      </div>
-    </div>
-  </section>
-  <section class="ed" id="where">
+  <section class="ed case-visual" id="where">
     <div class="wrap where">
       <h2>Where each step happens</h2>
       <div class="where__grid">
@@ -114,6 +97,19 @@ document.documentElement.setAttribute('data-theme',t)})();
           </div>
           <figcaption>The dashboard follows the truck: parking use, trucks at each stage and who has waited too long. Plates and numbers are made up. Green is under 3 hours, amber 3 to 6, red over 6.</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+  <section class="ed" id="problem">
+    <div class="wrap brief">
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>A truck arrives. Someone at the gate lets it in, someone assigns a dock, someone loads or unloads it and someone lets it out. At any moment the yard needs three answers: which trucks are inside, which are waiting for a dock, and how long each has been there.</p>
+        <p>The goal was one record per visit that every role could update, with a time on every step.</p>
+      </div>
+      <div class="prose" id="part">
+        <h2>My part</h2>
+        <p>I designed it, built it and led the implementation, working with Claude Code. It is in daily use at one site and is now spreading to others.</p>
       </div>
     </div>
   </section>
