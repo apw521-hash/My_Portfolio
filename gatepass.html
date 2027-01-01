@@ -86,6 +86,14 @@ document.documentElement.setAttribute('data-theme',t)})();
       </div>
     </div>
   </section>
+  <section class="ed" id="part">
+    <div class="wrap ed__grid">
+      <div class="ed__head"><h2>My part</h2></div>
+      <div class="prose">
+        <p>I designed it, built it and led the implementation, working with Claude Code. It is in daily use at one site and is now spreading to others.</p>
+      </div>
+    </div>
+  </section>
   <section class="ed" id="where">
     <div class="wrap where">
       <h2>Where each step happens</h2>
@@ -127,7 +135,7 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="wrap ed__grid">
       <div class="ed__head"><h2>A screen for each job</h2></div>
       <div class="prose">
-        <p>In December 2026 we rebuilt the screens around who is holding the device.</p>
+        <p>In December 2026 I rebuilt the screens around who is holding the device.</p>
         <ul>
           <li><strong>Security</strong> works on a phone or tablet at the gate, so the buttons are large. One opens a new gatepass, and a filter shows who is ready to leave.</li>
           <li><strong>Checkers</strong> work on a phone at the dock: scan the ticket or type the vehicle number, then one truck per card and one next button.</li>
@@ -142,6 +150,21 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="ed__head"><h2>Paperwork at Gate Out</h2></div>
       <div class="prose">
         <p>When a truck gates out, NocoBase calls an n8n workflow. It builds the inspection document from the record, files it in Nextcloud with the photos and attachments, and writes the link back to the record.</p>
+        <ol class="arch" aria-label="How the pieces connect"><li><strong>Phones, tablets, desktops</strong><span>Security, checkers and admins work here</span></li><li><strong>NocoBase on PostgreSQL</strong><span>Screens, roles and one record per visit, with every time stamp</span></li><li><strong>n8n</strong><span>Called at Gate Out to build the inspection document</span></li><li><strong>Nextcloud</strong><span>Keeps the document, photos and attachments</span></li></ol>
+        <p class="arch__note">At Gate Out NocoBase calls n8n, and the link to the filed document goes back onto the record.</p>
+      </div>
+    </div>
+  </section>
+  <section class="ed" id="impact">
+    <div class="wrap ed__grid">
+      <div class="ed__head"><h2>What it changes</h2></div>
+      <div class="prose">
+        <h3>A precise date and time on every step</h3>
+        <p><strong>Impact:</strong> each visit has a timeline, from arrival to Gate Out, so waiting, loading and paperwork time can be measured separately.</p>
+        <p><strong>Why it helps:</strong> a delay can be traced to the step where it happened. The team can fix that step, and answer a driver or customer from the record instead of from memory.</p>
+        <h3>Less paper waste</h3>
+        <p><strong>Impact:</strong> the checklist, signature, photos and inspection document are kept with the record, and the document is filed automatically.</p>
+        <p><strong>Why it helps:</strong> less printing and manual filing, nothing to lose between the gate and the office, and an old visit can be found by searching for it.</p>
       </div>
     </div>
   </section>
@@ -165,7 +188,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 <!-- ===== footer ===== -->
 <footer class="bigfoot band-dark">
   <div class="wrap bigfoot__base">
-    <span>&copy; 2026 Andrey Prasetyo Wibowo</span>
+    <span>&copy; 2027 Andrey Prasetyo Wibowo</span>
     <span>Observe. Build. Understand.</span>
   </div>
 </footer>

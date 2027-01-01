@@ -2048,3 +2048,13 @@ h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
   .where .dash__tile small { font-size: 0.6875rem; line-height: 1.25; }
   .where .dash th, .where .dash td { padding: 0.3rem 0.5rem; }
 }
+
+/* system diagram: a top-to-bottom chain */
+.prose .arch { margin: 1.5rem 0 0.75rem; padding: 0; list-style: none; display: grid; gap: 1.6rem; }
+.arch li { position: relative; display: grid; gap: 0.15rem; margin: 0; padding: 0.75rem 1rem; text-align: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; }
+.arch li + li::before { content: "\2193"; position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); line-height: 1.6rem; color: var(--accent); }
+.arch strong { color: var(--ink); }
+.arch span { font-size: var(--t-small); color: var(--muted); }
+.arch__note { font-size: var(--t-small); color: var(--muted); }
+.prose h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; color: var(--ink); }
+.prose h3:first-child { margin-top: 0; }
