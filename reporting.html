@@ -81,7 +81,7 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="wrap ed__grid">
       <div class="ed__head"><h2>The problem</h2></div>
       <div class="prose">
-        <p>The numbers live in separate systems: ERP, Dynamics, CRM, HRMS and WMS. People need them in different ways. One wants to dig into a trend, another needs today's outstanding list, and a third wants the raw rows to rebuild in their own spreadsheet.</p>
+        <p>The numbers live in separate systems, among them ERP, HRMS, WMS, FMS and CRM. People need them in different ways. One wants to dig into a trend, another needs today's outstanding list, and a third wants the raw rows to rebuild in their own spreadsheet.</p>
         <p>Answering each of these as a separate report request means a queue for the MIS team and many one-off reports to maintain. The budget was limited, and so was the team.</p>
       </div>
     </div>
@@ -107,14 +107,15 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="flowmap" data-lane="powerbi">
         <div class="flowmap__col">
           <h3>Sources</h3>
-          <ul class="flowmap__sources"><li>ERP</li><li>Dynamics</li><li>CRM</li><li>HRMS</li><li>WMS</li></ul>
+          <ul class="flowmap__sources"><li>ERP</li><li>HRMS</li><li>WMS</li><li>FMS</li><li>CRM</li><li>Gate pass</li></ul>
         </div>
         <div class="flowmap__link" aria-hidden="true"><b>n8n</b></div>
         <div class="flowmap__col flowmap__db">
           <h3>PostgreSQL</h3>
           <div class="flowmap__box"><strong>Raw data</strong><span>kept as it arrived</span></div>
           <div class="flowmap__down" aria-hidden="true">Transform</div>
-          <div class="flowmap__box"><strong>Views and materialized views</strong><span>shaped once, shared by every tool</span></div>
+          <div class="flowmap__box"><strong>Views and materialized views</strong><span>reporting views, shaped once</span></div>
+          <div class="flowmap__box flowmap__box--watch"><strong>Monitoring</strong><span>pipeline log, refresh and usage records</span></div>
         </div>
         <div class="flowmap__link" aria-hidden="true"><b>Use</b></div>
         <div class="flowmap__col">
@@ -138,9 +139,10 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="wrap ed__grid">
       <div class="ed__head"><h2>What a user sees</h2></div>
       <figure class="dash dash--sample">
-        <div class="dash__head"><strong>Outstanding orders</strong><span>Sample screen</span></div>
+        <div class="dash__head"><strong>Outstanding orders</strong><span>Sample screen · updated 06:00</span></div>
         <div class="dash__body">
           <div class="dash__tiles"><div class="dash__tile"><span>Open</span><strong>18</strong><small>orders</small></div><div class="dash__tile"><span>Due today</span><strong>6</strong><small>to finish</small></div><div class="dash__tile"><span>Overdue</span><strong>3</strong><small>need attention</small></div><div class="dash__tile"><span>Done</span><strong>41</strong><small>this week</small></div></div>
+          <div class="dash__trend"><p>Orders finished per day</p><ul><li style="--v:5"><b>5</b><i></i><span>Mon</span></li><li style="--v:8"><b>8</b><i></i><span>Tue</span></li><li style="--v:6"><b>6</b><i></i><span>Wed</span></li><li style="--v:9"><b>9</b><i></i><span>Thu</span></li><li style="--v:11"><b>11</b><i></i><span>Fri</span></li><li style="--v:4"><b>4</b><i></i><span>Sat</span></li><li style="--v:2"><b>2</b><i></i><span>Sun</span></li></ul></div>
           <table><thead><tr><th>Order</th><th>Customer</th><th>Age</th></tr></thead><tbody><tr><td>ORD-0001</td><td>Customer A</td><td><i class="dot dot--late"></i>5 days</td></tr><tr><td>ORD-0002</td><td>Customer B</td><td><i class="dot dot--warn"></i>2 days</td></tr><tr><td>ORD-0003</td><td>Customer C</td><td><i class="dot dot--ok"></i>today</td></tr><tr><td>ORD-0004</td><td>Customer A</td><td><i class="dot dot--ok"></i>today</td></tr></tbody></table>
         </div>
         <figcaption>A drawn example of an outstanding list. It is not a real screen, and every number and name is made up.</figcaption>
@@ -148,17 +150,26 @@ document.documentElement.setAttribute('data-theme',t)})();
     </div>
   </section>
   <section class="ed ed--tint" id="decisions">
-    <div class="wrap ed__grid">
-      <div class="ed__head"><h2>The decisions</h2></div>
-      <div class="prose">
-        <h3>Two BI tools, not one</h3>
-        <p>Embedding Power BI is expensive, and in our experience its embedded reports were slow against a database that is not Microsoft's. Power BI stays for analysis, and Metabase handles lists and embedded dashboards.</p>
-        <p><strong>The cost:</strong> two tools to look after. Shared views in PostgreSQL keep the business rules from being written twice.</p>
-        <h3>Metabase, not Grafana or others</h3>
-        <p>It sat at the best point between complete features and ease of use, which matters when a small team supports the people building on it.</p>
-        <h3>ELT, not ETL</h3>
-        <p>n8n pipelines load the data into PostgreSQL first, and it is transformed there in views and materialized views. A new question usually needs a new view, not a new pipeline.</p>
-        <p><strong>The cost:</strong> the database does the transformation work, and stacked views can get slow. Heavy ones are materialized, which means they have to be refreshed and are only as new as the last refresh.</p>
+    <div class="wrap">
+      <h2>The decisions</h2>
+      <div class="choices">
+        <article class="choice">
+          <p class="choice__tag">Power BI + Metabase</p>
+          <h3>Two BI tools, not one</h3>
+          <p>Embedding Power BI is expensive, and in our experience its embedded reports were slow against a database that is not Microsoft's. Power BI stays for analysis, and Metabase handles lists and embedded dashboards.</p>
+          <p class="choice__cost"><strong>The cost:</strong> two tools to look after. Shared views in PostgreSQL keep the business rules from being written twice.</p>
+        </article>
+        <article class="choice">
+          <p class="choice__tag">Metabase</p>
+          <h3>Metabase, not Grafana or others</h3>
+          <p>It sat at the best point between complete features and ease of use, which matters when a small team supports the people building on it.</p>
+        </article>
+        <article class="choice">
+          <p class="choice__tag">n8n + PostgreSQL</p>
+          <h3>ELT, not ETL</h3>
+          <p>n8n pipelines load the data into PostgreSQL first, and it is transformed there. A new question usually needs a new view, not a new pipeline.</p>
+          <p class="choice__cost"><strong>The cost:</strong> the database does the transformation work, and stacked views can get slow. Heavy ones are materialized, so they are only as new as the last refresh.</p>
+        </article>
       </div>
     </div>
   </section>
