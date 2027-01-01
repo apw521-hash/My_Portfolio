@@ -3,6 +3,10 @@ assets/images/*.jpg
 assets/images/*.jpeg
 assets/images/*.png
 !assets/images/web/
+!assets/images/apw20logo-128x128.png
+!assets/images/microsoft-power-bi-streamline-svg-logos.png
+!assets/images/1677241402-dynamics-365-crm-logo-b.png
+!assets/images/docker-logo.png
 
 # Build output (regenerate with: node build.js)
 dist/
