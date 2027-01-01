@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Yard gate pass: a case study — Andrey Prasetyo Wibowo</title>
+<meta name="description" content="How a logistics yard tracks every truck visit: one record, one status, a screen for each role and a document filed at Gate Out.">
+<link rel="canonical" href="https://andreypw.heygift.my.id/gatepass.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yard gate pass: a case study — Andrey Prasetyo Wibowo">
+<meta property="og:description" content="How a logistics yard tracks every truck visit: one record, one status, a screen for each role and a document filed at Gate Out.">
+<meta property="og:url" content="https://andreypw.heygift.my.id/gatepass.html">
+<meta property="og:image" content="https://andreypw.heygift.my.id/assets/images/web/dsc-2527-900.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+/* Theme, resolved before first paint so there is no flash: saved choice, else the
+   page's own default (Behind the Lens is dark), else the visitor's system setting. */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){var d=document.documentElement.getAttribute('data-default');
+t=d||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<link rel="icon" href="assets/images/apw20logo-128x128.png" type="image/png">
+<meta name="theme-color" content="#fbfaf8">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Instrument+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<body>
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== nav ===== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/images/apw20logo-128x128.png" alt="" width="28" height="28">
+      <span>Andrey Prasetyo Wibowo</span>
+    </a>
+
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav__panel" id="navPanel">
+      <ul class="nav__links">
+        <li><a class="nav__link" href="index.html#work">Work</a></li>
+        <li><a class="nav__link" href="behind_lens.html">Photography</a></li>
+        <li><a class="nav__link" href="index.html#journal">Journal</a></li>
+        <li><a class="nav__link" href="index.html#about">About</a></li>
+      </ul>
+      <div class="nav__tools">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--primary nav__cta" href="contact.html">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="ed case-hero">
+    <div class="wrap">
+      <p><a class="link" href="index.html#work">Back to work</a></p>
+      <h1>One record for every truck in the yard.</h1>
+      <p class="lead">A gate pass system for a logistics yard, built in NocoBase on PostgreSQL, with n8n filing the paperwork. Work project. No real vehicle, driver or customer data appears here.</p>
+    </div>
+  </section>
+
+  <section class="ed" id="problem">
+    <div class="wrap ed__grid">
+      <div class="ed__head"><h2>The problem</h2></div>
+      <div class="prose">
+        <p>A truck arrives. Someone at the gate lets it in, someone assigns a dock, someone loads or unloads it and someone lets it out. At any moment the yard needs three answers: which trucks are inside, which are waiting for a dock, and how long each has been there.</p>
+        <p>The goal was one record per visit that every role could update, with a time on every step.</p>
+      </div>
+    </div>
+  </section>
+  <section class="ed" id="where">
+    <div class="wrap where">
+      <h2>Where each step happens</h2>
+      <div class="where__grid">
+      <figure class="yard">
+        <div class="yard__scroll"><svg viewBox="0 0 960 540" role="img" aria-label="Plan of a yard. 1 New and 2 Gate In at the entry gate, 3 Registration in parking, 4 Dock In and 5 Dock Out at the docks, 6 Document in the office, 7 Gate Out at the exit."><defs><g id="truck"><rect class="yd-trailer" x="-46" y="-17" width="64" height="34" rx="3"/><rect class="yd-cab" x="21" y="-15" width="24" height="30" rx="6"/></g><marker id="yd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="yd-head" d="M0 0L10 5L0 10z"/></marker></defs><rect class="yd-ground" x="130" y="10" width="820" height="520" rx="14"/><rect class="yd-road" x="0" y="395" width="250" height="70"/><rect class="yd-road" x="0" y="165" width="130" height="70"/><path class="yd-route" marker-end="url(#yd-arrow)" d="M20 430H240"/><path class="yd-route" marker-end="url(#yd-arrow)" d="M490 430H613V300"/><path class="yd-route" marker-end="url(#yd-arrow)" d="M793 300V330H520V200H20"/><rect class="yd-build" x="555" y="30" width="385" height="112" rx="6"/><rect class="yd-door" x="585" y="140" width="56" height="14"/><rect class="yd-door" x="675" y="140" width="56" height="14"/><rect class="yd-door" x="765" y="140" width="56" height="14"/><rect class="yd-door" x="855" y="140" width="56" height="14"/><text class="yd-label" x="747" y="95" text-anchor="middle">Loading docks</text><rect class="yd-build" x="290" y="30" width="190" height="100" rx="6"/><text class="yd-label" x="385" y="90" text-anchor="middle">Office</text><path class="yd-line" d="M250 360V500"/><path class="yd-line" d="M310 360V500"/><path class="yd-line" d="M370 360V500"/><path class="yd-line" d="M430 360V500"/><path class="yd-line" d="M490 360V500"/><path class="yd-line" d="M250 360H490M250 500H490"/><text class="yd-label" x="370" y="526" text-anchor="middle">Parking</text><rect class="yd-build" x="140" y="270" width="80" height="80" rx="6"/><text class="yd-label" x="180" y="318" text-anchor="middle">Gate</text><path class="yd-bar" d="M135 465V395"/><path class="yd-bar" d="M135 235V165"/><use href="#truck" transform="translate(65 430) rotate(0)"/><use href="#truck" transform="translate(280 425) rotate(-90)"/><use href="#truck" transform="translate(400 425) rotate(-90)"/><use href="#truck" transform="translate(613 205) rotate(90)"/><use href="#truck" transform="translate(793 215) rotate(90)"/><use href="#truck" transform="translate(75 200) rotate(180)"/><text class="yd-label" x="60" y="505" text-anchor="middle">In</text><text class="yd-label" x="60" y="140" text-anchor="middle">Out</text><g class="yd-pin"><circle cx="60" cy="378" r="22"/><text x="60" y="386">1</text></g><g class="yd-pin"><circle cx="190" cy="430" r="22"/><text x="190" y="438">2</text></g><g class="yd-pin"><circle cx="340" cy="370" r="22"/><text x="340" y="378">3</text></g><g class="yd-pin"><circle cx="560" cy="220" r="22"/><text x="560" y="228">4</text></g><g class="yd-pin"><circle cx="850" cy="250" r="22"/><text x="850" y="258">5</text></g><g class="yd-pin"><circle cx="385" cy="150" r="22"/><text x="385" y="158">6</text></g><g class="yd-pin"><circle cx="190" cy="200" r="22"/><text x="190" y="208">7</text></g></svg></div>
+        <figcaption>A simplified yard, not a real site. Times are examples. The numbers match the steps below.</figcaption>
+      </figure>
+        <figure class="dash">
+          <div class="dash__head"><strong>Yard live</strong><span>Today · refreshes every minute</span></div>
+          <div class="dash__body">
+            <div class="dash__tiles"><div class="dash__tile"><span>Total</span><strong data-k="total">42</strong><small>registered</small></div><div class="dash__tile"><span>Gate out</span><strong data-k="out">31</strong><small>left the yard</small></div><div class="dash__tile"><span>Parking</span><strong data-k="parking">5%</strong><small data-k="slots">5 of 100 slots</small></div><div class="dash__tile"><span>Over 6 h</span><strong>1</strong><small>needs attention</small></div></div>
+            <div class="dash__tiles"><div class="dash__tile"><span>Gate in</span><strong data-k="gatein">5</strong><small>waiting for a dock</small></div><div class="dash__tile"><span>Dock in</span><strong data-k="dockin">3</strong><small>loading or unloading</small></div><div class="dash__tile"><span>Dock out</span><strong data-k="dockout">2</strong><small data-k="doc">and 1 in Document</small></div><div class="dash__tile"><span>In yard</span><strong data-k="yard">11</strong><small>right now</small></div></div>
+            <table><thead><tr><th>Vehicle</th><th>Stage</th><th>Waiting</th></tr></thead><tbody><tr class="dash__me"><td>GP 2027 XX</td><td data-k="stage">New</td><td><i class="dot dot--ok"></i><span data-k="wait">0 m</span></td></tr><tr><td>AA 1234 XX</td><td>Gate in</td><td><i class="dot dot--late"></i>6 h 20 m</td></tr><tr><td>BB 5678 YY</td><td>Gate in</td><td><i class="dot dot--warn"></i>3 h 45 m</td></tr><tr><td>CC 9012 ZZ</td><td>Dock in</td><td><i class="dot dot--ok"></i>1 h 10 m</td></tr></tbody></table>
+          </div>
+          <figcaption>The dashboard follows the truck: parking use, trucks at each stage and who has waited too long. Plates and numbers are made up. Green is under 3 hours, amber 3 to 6, red over 6.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="ed ed--tint" id="flow">
+    <div class="wrap ed__grid">
+      <div class="ed__head"><h2>One record, one status</h2></div>
+      <div class="prose">
+        <ol class="cs-steps">
+          <li><span class="cs-step__name">New</span><span class="cs-step__who">Security</span><span>The gatepass is opened and the checklist created.</span></li>
+          <li><span class="cs-step__name">Gate In</span><span class="cs-step__who">Security</span><span>Inspection, signature and photo, then the ticket is printed.</span></li>
+          <li><span class="cs-step__name">Registration</span><span class="cs-step__who">Dock admin</span><span>A dock is assigned.</span></li>
+          <li><span class="cs-step__name">Dock In</span><span class="cs-step__who">Checker</span><span>The ticket is scanned and loading or unloading starts.</span></li>
+          <li><span class="cs-step__name">Dock Out</span><span class="cs-step__who">Checker</span><span>Photos taken, truck leaves, the dock is freed.</span></li>
+          <li><span class="cs-step__name">Document</span><span class="cs-step__who">Dock admin</span><span>The inspection document is submitted.</span></li>
+          <li><span class="cs-step__name">Gate Out</span><span class="cs-step__who">Security</span><span>The truck leaves and the document is filed.</span></li>
+        </ol>
+        <p>Nobody types a time. It is stamped when the status changes. A visit can also end as Rejected or Cancelled, which needs a reason, and an inbound truck can continue to an outbound load on the same visit.</p>
+      </div>
+    </div>
+  </section>
+  <section class="ed" id="screens">
+    <div class="wrap ed__grid">
+      <div class="ed__head"><h2>A screen for each job</h2></div>
+      <div class="prose">
+        <p>In December 2026 we rebuilt the screens around who is holding the device.</p>
+        <ul>
+          <li><strong>Security</strong> works on a phone or tablet at the gate, so the buttons are large. One opens a new gatepass, and a filter shows who is ready to leave.</li>
+          <li><strong>Checkers</strong> work on a phone at the dock: scan the ticket or type the vehicle number, then one truck per card and one next button.</li>
+          <li><strong>Admins</strong> get a table on a desktop, with the same data as cards on a small screen.</li>
+        </ul>
+        <p>Each action has one button, and one colour marks the main action on a screen. The printed ticket carries a QR code, and its wording can be edited on screen without a developer.</p>
+      </div>
+    </div>
+  </section>
+  <section class="ed ed--tint" id="paperwork">
+    <div class="wrap ed__grid">
+      <div class="ed__head"><h2>Paperwork at Gate Out</h2></div>
+      <div class="prose">
+        <p>When a truck gates out, NocoBase calls an n8n workflow. It builds the inspection document from the record, files it in Nextcloud with the photos and attachments, and writes the link back to the record.</p>
+      </div>
+    </div>
+  </section>
+  <section class="ed" id="lessons">
+    <div class="wrap ed__grid">
+      <div class="ed__head"><h2>What I would tell someone building one</h2></div>
+      <div class="prose">
+        <ul>
+          <li><strong>Warn at the gate, do not block.</strong> A container number that fails its check digit shows a warning and still saves. A queue of trucks should not wait on a typo.</li>
+          <li><strong>Convert time zones once.</strong> The database stores UTC and the yard reads UTC+7. Decide where the conversion happens.</li>
+          <li><strong>Check how a status gets written before automating on it.</strong> In NocoBase, a bulk update does not fire data-event triggers, so a workflow that waits for one never runs.</li>
+          <li><strong>Test printing with a dummy record.</strong> Layout problems show up on paper.</li>
+        </ul>
+        <p><a class="link" href="https://oddmatter.heygift.my.id/nocobase/gate-pass-system-in-nocobase/" target="_blank" rel="noopener">The earlier write-up on Oddmatter</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== footer ===== -->
+<footer class="bigfoot band-dark">
+  <div class="wrap bigfoot__base">
+    <span>&copy; 2026 Andrey Prasetyo Wibowo</span>
+    <span>Observe. Build. Understand.</span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/yard-3d.js" defer></script>
+</body>
+</html>
