@@ -496,3 +496,9 @@
     }
   });
 })();
+
+/* Keyboard focus never waits for the scroll reveal. */
+document.addEventListener('focusin', function (e) {
+  var r = e.target.closest && e.target.closest('.reveal');
+  if (r) r.classList.remove('reveal');
+});

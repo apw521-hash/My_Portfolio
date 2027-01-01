@@ -71,19 +71,35 @@ document.documentElement.setAttribute('data-theme',t)})();
 
   <!-- ===== hero ===== -->
   <section class="ehero">
-    <div class="ehero__photo" aria-hidden="true">
-      <img data-parallax fetchpriority="high" src="assets/images/web/20240929-54056-900.jpg" srcset="assets/images/web/20240929-54056-900.jpg 900w, assets/images/web/20240929-54056-1800.jpg 1800w" sizes="100vw" width="1800" height="1350" alt="">
-    </div>
-    <div class="wrap">
+    <div class="wrap ehero__grid">
       <div class="ehero__copy">
-        <h1>Systems by day.<br><span class="grad-text">Photographs by choice.</span></h1>
-        <p class="lead reveal" style="--i:4">I build the systems a business runs on, then I write down what broke. Department head for transport, freight, MIS, procurement and FAT applications at Kamadjaja Logistics.</p>
+        <h1>Systems by day.<br>Automation by habit.<br><span class="grad-text">Photographs by choice.</span></h1>
+        <p class="lead reveal" style="--i:4">I build the systems a business runs on, automate the repetitive parts, then write down what broke. Department head for transport, freight, MIS, procurement and FAT applications at Kamadjaja Logistics.</p>
         <ul class="chips reveal" style="--i:5">
-          <li><a href="#work">Operations</a></li>
-          <li><a href="#approach">Technology &amp; data</a></li>
+          <li><a href="#work">Systems</a></li>
+          <li><a href="#approach">Automation</a></li>
           <li><a href="#lens">Photography</a></li>
         </ul>
         <p class="ehero__place reveal" style="--i:6">Surabaya, Indonesia</p>
+      </div>
+
+      <div class="lab">
+        <div class="lab__frame">
+          <img class="is-on" fetchpriority="high" src="assets/images/web/hero-sunset-900.jpg" width="900" height="675" alt="The sun setting over open water" data-meta="Galaxy S21+ · 5.4 mm · f/1.8 · 1/2450 s · ISO 50">
+          <img loading="lazy" src="assets/images/web/mountain-rooftop-900.jpg" width="900" height="706" alt="A bare mountain ridge beyond a tiled rooftop ornament" data-meta="Nikon D7500 · 50 mm · f/6.3 · 1/200 s · ISO 800">
+          <img loading="lazy" src="assets/images/web/rain-window-900.jpg" width="900" height="675" alt="Street lamps glowing through a rain-covered window" data-meta="Galaxy A55 · 5.5 mm · f/1.8 · 1/50 s · ISO 200">
+          <img loading="lazy" src="assets/images/web/dsc-3297-900.jpg" width="900" height="600" alt="Terraced fields below a forested hill" data-meta="Nikon D7500 · 18 mm · f/16 · 1/160 s · ISO 320">
+        </div>
+        <div class="lab__bar">
+          <ol class="lab__steps" aria-label="Pipeline stages">
+            <li>Record</li>
+            <li>Automate</li>
+            <li>Build</li>
+            <li class="is-on">Decide</li>
+          </ol>
+          <button class="lab__pause" type="button" aria-pressed="false" hidden>Pause</button>
+        </div>
+        <p class="lab__meta">Galaxy S21+ · 5.4 mm · f/1.8 · 1/2450 s · ISO 50</p>
       </div>
     </div>
   </section>
@@ -104,7 +120,7 @@ document.documentElement.setAttribute('data-theme',t)})();
           <span class="tag">Analytics</span>
         </article>
         <article class="work reveal" style="--i:1">
-          <div class="work__visual work__visual--logo"><span class="work__word">SuiteCRM</span></div>
+          <div class="work__visual work__visual--logo"><img class="work__mark--wide" src="assets/images/web/suitecrm-logo.png" alt="" width="184" height="40" loading="lazy"></div>
           <h3>SuiteCRM for sales</h3>
           <p>Implemented and developed for the whole sales department as the centre of its customer information, 2015 to 2016.</p>
           <span class="tag">CRM</span>
@@ -116,7 +132,7 @@ document.documentElement.setAttribute('data-theme',t)})();
           <span class="tag">Operations</span>
         </article>
         <article class="work reveal" style="--i:3">
-          <div class="work__visual work__visual--logo"><span class="work__word">Dwell</span></div>
+          <div class="work__visual work__visual--logo"><img class="work__mark--own" src="assets/images/web/dwell-logo-240.png" alt="" width="240" height="240" loading="lazy"></div>
           <h3><a class="work__link" href="https://oddmatter.heygift.my.id/nocobase/directing-not-coding/" target="_blank" rel="noopener">Dwell, a household app</a></h3>
           <p>Expenses, calendar, kitchen and vehicles on NocoBase, n8n and PostgreSQL, built in about a month.</p>
           <span class="tag">Personal</span>
@@ -212,6 +228,7 @@ document.documentElement.setAttribute('data-theme',t)})();
         <h2>13+ years, one direction.</h2>
         <p class="reveal">A Master's in Management Information Systems and a BA in English Literature. The pairing is why I can explain a data model to a board and a business requirement to a developer.</p>
         <a class="link reveal" href="https://www.linkedin.com/in/andreypw/" target="_blank" rel="noopener">Profile on LinkedIn <svg class="btn__arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+        <img class="portrait reveal" src="assets/images/web/andrey-portrait-900.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Andrey Prasetyo Wibowo, chin resting on one hand, among long leaves">
       </div>
       <div class="timeline" data-timeline>
         <article class="job reveal">
@@ -283,5 +300,6 @@ document.documentElement.setAttribute('data-theme',t)})();
 </footer>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/hero-pipeline.js" defer></script>
 </body>
 </html>
