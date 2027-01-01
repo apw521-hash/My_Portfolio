@@ -2058,3 +2058,47 @@ h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
 .arch__note { font-size: var(--t-small); color: var(--muted); }
 .prose h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; color: var(--ink); }
 .prose h3:first-child { margin-top: 0; }
+
+/* ---------- reporting case study: data flow map ---------- */
+.flowmap__intro { color: var(--muted); }
+.flowmap { display: grid; gap: 0.5rem; margin-top: 1.5rem; }
+.flowmap__col { min-width: 0; display: grid; gap: 0.6rem; align-content: center; }
+.flowmap h3 { margin: 0; font-family: var(--font-body); font-size: var(--t-small); font-weight: 600; color: var(--muted); }
+.flowmap__sources { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.flowmap__sources li, .flowmap__box, .flowmap__lanes button { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; }
+.flowmap__sources li { flex: 1 1 5.5rem; padding: 0.55rem 0.75rem; text-align: center; font-weight: 600; }
+.flowmap__db { padding: 1rem; background: var(--surface-2); border-radius: var(--radius); }
+.flowmap__box { display: grid; gap: 0.15rem; padding: 0.75rem; text-align: center; }
+.flowmap__box span, .flowmap__lanes span { font-size: var(--t-small); color: var(--muted); }
+.flowmap__down { text-align: center; font-size: var(--t-small); font-weight: 600; color: var(--accent); }
+.flowmap__down::before { content: "\2193\00a0"; }
+.flowmap__lanes { display: grid; gap: 0.6rem; }
+.flowmap__lanes button { display: grid; gap: 0.15rem; padding: 0.75rem 1rem; text-align: left; font: inherit; color: var(--ink); cursor: pointer; transition: border-color var(--fast), background-color var(--fast), transform var(--fast) var(--ease); }
+.flowmap__lanes button:hover { transform: translateY(-2px); border-color: var(--accent); }
+.flowmap__lanes button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent); }
+/* connectors: a line with a dot that travels along it; vertical on narrow screens */
+.flowmap__link { position: relative; min-height: 3.5rem; }
+.flowmap__link::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--line-strong); }
+.flowmap__link::after { content: ""; position: absolute; left: calc(50% - 4px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: flow-v 2s linear infinite; }
+.flowmap__link b { position: absolute; left: calc(50% + 0.9rem); top: 50%; transform: translateY(-50%); font-size: var(--t-small); color: var(--muted); }
+@keyframes flow-v { from { top: 0; } to { top: calc(100% - 10px); } }
+@keyframes flow-h { from { left: 0; } to { left: calc(100% - 10px); } }
+.flowmap__detail { margin-top: 1.25rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink-2); }
+.flowmap__detail h3 { margin: 0 0 0.5rem; color: var(--ink); }
+.flowmap__detail p { margin: 0; max-width: var(--maxw-text); }
+.flowmap__steps { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.no-js .flowmap__detail > div + div { margin-top: 1.25rem; }
+@media (min-width: 900px) {
+  .flowmap { grid-template-columns: minmax(0, 0.7fr) 4.5rem minmax(0, 1fr) 4.5rem minmax(0, 1.1fr); align-items: stretch; }
+  .flowmap__sources { display: grid; }
+  .flowmap__link::before { left: 0; right: 0; top: 50%; bottom: auto; border-left: 0; border-top: 2px dashed var(--line-strong); }
+  .flowmap__link::after { top: calc(50% - 4px); animation-name: flow-h; }
+  .flowmap__link b { left: 0; right: 0; top: calc(50% - 1.7rem); transform: none; text-align: center; }
+  .flowmap__detail { min-height: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowmap__link::after { animation: none; display: none; }
+  .flowmap__lanes button { transition: none; }
+}
+
+.dash--sample { margin: 0; min-width: 0; max-width: 40rem; }

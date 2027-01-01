@@ -19,7 +19,7 @@ const out = path.join(root, 'dist');
 
 // Add any new page here, or it will not be deployed. Listed explicitly rather
 // than globbed so old files like apw.html can never sneak into a release.
-const pages = ['index.html', 'behind_lens.html', 'contact.html', 'gatepass.html'];
+const pages = ['index.html', 'behind_lens.html', 'contact.html', 'gatepass.html', 'reporting.html'];
 
 /* ---------- collect every local reference ---------- */
 
