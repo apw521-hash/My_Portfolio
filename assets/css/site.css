@@ -1837,7 +1837,12 @@ h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
 
 .works { display: grid; gap: 2rem 1.25rem; }
 @media (min-width: 620px)  { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1200px) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 620px) and (max-width: 1199px) { .work:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1200px) {
+  .works { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .works > .work { grid-column: span 2; }
+  .works > .work--case { grid-column: span 3; }
+}
 .work, .post { position: relative; display: grid; gap: 0.6rem; align-content: start; justify-items: start; }
 .work p, .post p { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
 .work h3, .post h3 { font-size: 1.25rem; line-height: 1.25; }
@@ -1856,6 +1861,12 @@ h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
 .work__visual--logo img.work__mark--wide { width: 9rem; height: auto; }
 .work__visual--logo img.work__mark--own { width: 6rem; height: 6rem; }
 /* the whole card is the link */
+.work__word { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; text-align: center; color: #17181a; }
+:root[data-theme="dark"] .work__word { background: #f3f2f0; border-radius: 10px; padding: 0.5rem 0.9rem; }
+.case { display: grid; gap: 0.6rem; margin: 0.25rem 0; font-size: 0.9375rem; line-height: 1.55; }
+.case div { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 0.75rem; }
+.case dt { font-weight: 600; }
+.case dd { margin: 0; color: var(--ink-2); }
 .work__link::after { content: ""; position: absolute; inset: 0; }
 .work__link { transition: color var(--fast) var(--ease); }
 .work:hover .work__link, .post:hover .work__link { color: var(--accent); }

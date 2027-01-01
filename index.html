@@ -109,33 +109,49 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="wrap ed__grid">
       <div class="ed__head">
         <h2>Things I've built and improved.</h2>
-        <p class="reveal">From company reporting to a yard gate pass, and one app for home.</p>
+        <p class="reveal">Company reporting and yard operations at work, then a household app and a folklore site of my own.</p>
         <a class="link reveal" href="https://www.linkedin.com/in/andreypw/details/projects/" target="_blank" rel="noopener">All projects on LinkedIn <svg class="btn__arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
       </div>
       <div class="works">
-        <article class="work reveal" style="--i:0">
+        <article class="work work--case reveal" style="--i:0">
           <div class="work__visual work__visual--logo"><img src="assets/images/microsoft-power-bi-streamline-svg-logos.png" alt="" width="64" height="64" loading="lazy"></div>
           <h3>Power BI analytics platform</h3>
-          <p>The company's BI layer since 2019: a reusable DAX measure library, embedded reports and self-serve training.</p>
-          <span class="tag">Analytics</span>
+          <p>The company's BI layer since 2019.</p>
+          <dl class="case">
+            <div><dt>Problem</dt><dd>The business needed to read its own numbers without waiting on manual reports.</dd></div>
+            <div><dt>Built</dt><dd>A reusable DAX measure library, embedded reports, self-serve training and scheduled refresh monitoring.</dd></div>
+            <div><dt>Result</dt><dd>Business units read their own numbers, and refresh problems show on a monitoring dashboard.</dd></div>
+          </dl>
+          <span class="tag">Work · Analytics</span>
         </article>
-        <article class="work reveal" style="--i:1">
+        <article class="work work--case reveal" style="--i:1">
+          <div class="work__visual work__visual--logo"><img src="assets/images/web/logomark-black-120.png" alt="" width="64" height="64" loading="lazy"></div>
+          <h3><a class="work__link" href="https://oddmatter.heygift.my.id/nocobase/gate-pass-system-in-nocobase/" target="_blank" rel="noopener">Yard gate pass system</a></h3>
+          <p>Written up with dummy data.</p>
+          <dl class="case">
+            <div><dt>Problem</dt><dd>A yard has to know which trucks are inside, which are waiting for a dock and for how long.</dd></div>
+            <div><dt>Built</dt><dd>One NocoBase record per truck visit, a button for each step, times stamped by workflows and a printed pass.</dd></div>
+            <div><dt>Result</dt><dd>Anyone with access can see which vehicles are on site and which step each has reached.</dd></div>
+          </dl>
+          <span class="tag">Work · Operations</span>
+        </article>
+        <article class="work reveal" style="--i:2">
           <div class="work__visual work__visual--logo"><img class="work__mark--wide" src="assets/images/web/suitecrm-logo.png" alt="" width="184" height="40" loading="lazy"></div>
           <h3>SuiteCRM for sales</h3>
           <p>Implemented and developed for the whole sales department as the centre of its customer information, 2015 to 2016.</p>
-          <span class="tag">CRM</span>
-        </article>
-        <article class="work reveal" style="--i:2">
-          <div class="work__visual work__visual--logo"><img src="assets/images/web/logomark-black-120.png" alt="" width="64" height="64" loading="lazy"></div>
-          <h3><a class="work__link" href="https://oddmatter.heygift.my.id/nocobase/gate-pass-system-in-nocobase/" target="_blank" rel="noopener">Yard gate pass system</a></h3>
-          <p>One record per truck visit in NocoBase, every step time-stamped, with a printed pass. Written up with dummy data.</p>
-          <span class="tag">Operations</span>
+          <span class="tag">Work · CRM</span>
         </article>
         <article class="work reveal" style="--i:3">
           <div class="work__visual work__visual--logo"><img class="work__mark--own" src="assets/images/web/dwell-logo-240.png" alt="" width="240" height="240" loading="lazy"></div>
           <h3><a class="work__link" href="https://oddmatter.heygift.my.id/nocobase/directing-not-coding/" target="_blank" rel="noopener">Dwell, a household app</a></h3>
           <p>Expenses, calendar, kitchen and vehicles on NocoBase, n8n and PostgreSQL, built in about a month.</p>
           <span class="tag">Personal</span>
+        </article>
+        <article class="work reveal" style="--i:4">
+          <div class="work__visual work__visual--logo"><span class="work__word" aria-hidden="true">17,000 Islands<br>of Folklore</span></div>
+          <h3><a class="work__link" href="https://17kfolklore.heygift.my.id/" target="_blank" rel="noopener">17,000 Islands of Folklore</a></h3>
+          <p>Indonesian myths and legends retold in English for adult readers, with the sources and the doubts beside each story.</p>
+          <span class="tag">Personal · Publishing</span>
         </article>
       </div>
     </div>
