@@ -62,6 +62,42 @@ for (const ref of [...wanted].sort()) {
   bytes += fs.statSync(from).size;
 }
 
+/* ---------- latest journal posts ---------- */
+
+// Fills the marked block on the home page from Oddmatter's feed, so each deploy
+// shows the newest three. If the feed is unreachable the posts already in the
+// page are kept.
+async function refreshPosts() {
+  const esc = (t) => t.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  try {
+    const res = await fetch('https://oddmatter.heygift.my.id/rss.xml', { signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const items = [...(await res.text()).matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 3).map(([, xml]) => {
+      const get = (tag) => {
+        const m = xml.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`));
+        if (!m) throw new Error('item without ' + tag);
+        return m[1].trim();
+      };
+      return { title: get('title'), link: get('link'), text: get('description'), date: new Date(get('pubDate')) };
+    });
+    if (items.length < 3) throw new Error('fewer than three posts');
+    const html = items.map((p, n) => `<article class="post reveal" style="--i:${n}">
+          <time datetime="${p.date.toISOString().slice(0, 10)}">${p.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
+          <h3><a class="work__link" href="${esc(p.link)}" target="_blank" rel="noopener">${p.title.replace(/</g, '&lt;')}</a></h3>
+          <p>${p.text.replace(/</g, '&lt;')}</p>
+        </article>`).join('\n        ');
+    const file = path.join(out, 'index.html');
+    const page = fs.readFileSync(file, 'utf8');
+    const marked = /(<!-- posts:start -->)[\s\S]*?(<!-- posts:end -->)/;
+    if (!marked.test(page)) throw new Error('markers missing in index.html');
+    fs.writeFileSync(file, page.replace(marked, (m, a, z) => `${a}\n        ${html}\n        ${z}`));
+    console.log('journal: ' + items.map((p) => p.title).join(' | '));
+  } catch (error) {
+    console.log('journal: kept the posts in the page (' + error.message + ')');
+  }
+}
+refreshPosts();
+
 /* ---------- version CSS and JS ---------- */
 
 // Browsers keep CSS and JS for an hour, so a new page could load an old file.

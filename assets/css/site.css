@@ -2129,11 +2129,17 @@ h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
 .path li { position: relative; display: grid; gap: 0.2rem; align-content: start; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; counter-increment: p; }
 .path li::before { content: counter(p); color: var(--accent); font-weight: 600; font-size: var(--t-small); }
 .path li + li::after { content: ""; position: absolute; left: 50%; bottom: 100%; height: 1.4rem; border-left: 2px dashed var(--accent); }
-.path span, .chips span { font-size: var(--t-small); color: var(--muted); }
+.path span, .shared span { font-size: var(--t-small); color: var(--muted); }
 .path__shared { margin: 2rem 0 0.75rem; font-size: 1.15rem; }
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.chips li { flex: 1 1 8rem; display: grid; padding: 0.6rem 0.75rem; text-align: center; border: 1px dashed var(--line-strong); border-radius: 10px; }
+.shared { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.shared li { flex: 1 1 8rem; display: grid; padding: 0.6rem 0.75rem; text-align: center; border: 1px dashed var(--line-strong); border-radius: 10px; }
 @media (min-width: 900px) {
   .path { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .path li + li::after { left: auto; right: 100%; bottom: auto; top: 50%; width: 1.4rem; height: 0; border-left: 0; border-top: 2px dashed var(--accent); }
 }
+
+/* ---------- home: value line, flow notes, related work ---------- */
+.ehero__value { max-width: 34rem; margin: 0; font-size: var(--t-lead); font-weight: 600; line-height: 1.4; }
+.pipe__node { align-content: start; text-align: center; }
+.pipe__node em { font-style: normal; font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); }
+.more { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
