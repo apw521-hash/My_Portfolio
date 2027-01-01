@@ -62,6 +62,24 @@ for (const ref of [...wanted].sort()) {
   bytes += fs.statSync(from).size;
 }
 
+/* ---------- version CSS and JS ---------- */
+
+// Browsers keep CSS and JS for an hour, so a new page could load an old file.
+// A content hash in the URL changes only when the file does.
+for (const page of fs.readdirSync(out).filter((f) => f.endsWith('.html'))) {
+  const file = path.join(out, page);
+  const html = fs.readFileSync(file, 'utf8').replace(
+    /\b(href|src)="(assets\/(?:css|js)\/[^"?#]+)"/g,
+    (match, attr, ref) => {
+      const source = path.join(out, ref);
+      if (!fs.existsSync(source)) return match;
+      const hash = require('crypto').createHash('sha256').update(fs.readFileSync(source)).digest('hex');
+      return `${attr}="${ref}?v=${hash.slice(0, 8)}"`;
+    }
+  );
+  fs.writeFileSync(file, html);
+}
+
 /* ---------- Cloudflare Pages headers ---------- */
 
 fs.writeFileSync(

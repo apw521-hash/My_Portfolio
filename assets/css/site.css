@@ -1842,6 +1842,7 @@ h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
   .works { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .works > .work { grid-column: span 2; }
   .works > .work--case { grid-column: span 3; }
+  .works > .work--case .work__visual { aspect-ratio: 5 / 2; }
 }
 .work, .post { position: relative; display: grid; gap: 0.6rem; align-content: start; justify-items: start; }
 .work p, .post p { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
