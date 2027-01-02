@@ -87,7 +87,7 @@ document.documentElement.setAttribute('data-theme',t)})();
         <div class="race__row"><p><strong>Before</strong><span>Gate pass, about 3 months to build</span></p><div class="race__track"><i style="--w:100%">about 3 months</i></div></div>
         <div class="race__row"><p><strong>With the standard</strong><span>1 week to build, 1 week to test and accept</span></p><div class="race__track"><i style="--w:10%"></i><i class="race__test" style="--w:10%"></i><b>2 weeks</b></div></div>
       </div>
-      <p class="race__note">One example. The <a class="link link--text" href="gatepass.html">gate pass case study</a> shows the app itself.</p>
+      <p class="race__note">One example. The 3 months is a real build time, not an estimate. The <a class="link link--text" href="gatepass.html">gate pass case study</a> shows the app itself.</p>
     </div>
   </section>
   <section class="ed" id="problem">
@@ -138,7 +138,10 @@ document.documentElement.setAttribute('data-theme',t)})();
       <h2>The path to live</h2>
       <ol class="path"><li><strong>Request</strong><span>An owner, and the data it touches</span></li><li><strong>Design</strong><span>Screens, roles and documents</span></li><li><strong>Build in test</strong><span>Never directly in the live system</span></li><li><strong>User test</strong><span>The business owner signs off</span></li><li><strong>Release</strong><span>Backup, checklist, second person checks</span></li><li><strong>Refresh test</strong><span>Test starts again from live</span></li></ol>
       <h3 class="path__shared">Set up once, used by every app</h3>
-      <ul class="shared"><li><strong>n8n</strong><span>integrations</span></li><li><strong>Carbone</strong><span>documents</span></li><li><strong>Gotenberg</strong><span>PDF</span></li><li><strong>DocuSeal</strong><span>signing</span></li><li><strong>Metabase</strong><span>reports</span></li><li><strong>Nextcloud</strong><span>files</span></li></ul>
+      <div class="hub">
+        <p class="hub__core"><strong>Every app</strong><span>built in NocoBase</span></p>
+        <ul class="hub__list"><li><strong>n8n</strong><span>integrations</span></li><li><strong>Carbone</strong><span>documents</span></li><li><strong>Gotenberg</strong><span>PDF</span></li><li><strong>DocuSeal</strong><span>signing</span></li><li><strong>Metabase</strong><span>reports</span></li><li><strong>Nextcloud</strong><span>files</span></li></ul>
+      </div>
     </div>
   </section>
   <section class="ed ed--tint" id="decision">
@@ -192,6 +195,20 @@ document.documentElement.setAttribute('data-theme',t)})();
 
 <!-- ===== footer ===== -->
 <footer class="bigfoot band-dark">
+  <div class="wrap bigfoot__main">
+    <div class="bigfoot__pitch">
+      <h2>Good systems start with good conversations.</h2>
+      <p>Let's talk about technology, operations, data or creative projects.</p>
+      <a class="btn btn--primary" href="contact.html">Get in touch <svg class="btn__arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="bigfoot__who">
+      <ul class="bigfoot__social">
+        <li><a class="icon-btn" href="https://www.linkedin.com/in/andreypw/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13m1.78 13.02H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg></a></li>
+        <li><a class="icon-btn" href="https://oddmatter.heygift.my.id" target="_blank" rel="noopener" aria-label="Oddmatter journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3"/></svg></a></li>
+      </ul>
+      <p><strong>Andrey Prasetyo Wibowo</strong><br>Surabaya, Indonesia</p>
+    </div>
+  </div>
   <div class="wrap bigfoot__base">
     <span>&copy; 2027 Andrey Prasetyo Wibowo</span>
     <span>Observe. Build. Understand.</span>
