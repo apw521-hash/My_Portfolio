@@ -1751,7 +1751,8 @@ body.lb-open { overflow: hidden; }
 
 h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
 
-.nav__cta { padding: 0.7rem 1.15rem; min-height: 2.75rem; }
+.nav__cta { padding: 0.7rem 1.15rem; min-height: 2.75rem; white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 900px) { .nav__link { padding-inline: 0.6rem; } .nav__panel { gap: 0.4rem; } }
 .nav .brand { white-space: nowrap; }
 
 .ehero {
@@ -1875,7 +1876,6 @@ h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
   .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .post + .post { border-left: 1px solid var(--line); padding-left: 2rem; }
 }
-.post time { font-size: var(--t-small); color: var(--muted); }
 
 .portrait { width: 100%; max-width: 20rem; height: auto; border-radius: var(--radius); margin-top: 1rem; }
 .ed .timeline { margin-top: 0; }
@@ -2243,3 +2243,7 @@ html:not(.no-js) .build.reveal:not(.is-in) .banner--steps li + li::before { clip
   .hub__list li { position: relative; }
   .hub__list li::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 1.5rem; border-left: 2px solid var(--line-strong); }
 }
+
+/* avoid a single word on the last line; keep the photo label readable */
+p, li, dd, figcaption { text-wrap: pretty; }
+.lens-hero .eyebrow { color: rgba(243, 242, 240, 0.92); }

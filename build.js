@@ -80,11 +80,10 @@ async function refreshPosts() {
         if (!m) throw new Error('item without ' + tag);
         return m[1].trim();
       };
-      return { title: get('title'), link: get('link'), text: get('description'), date: new Date(get('pubDate')) };
+      return { title: get('title'), link: get('link'), text: get('description') };
     });
     if (items.length < 3) throw new Error('fewer than three posts');
     const html = items.map((p, n) => `<article class="post reveal" style="--i:${n}">
-          <time datetime="${p.date.toISOString().slice(0, 10)}">${p.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
           <h3><a class="work__link" href="${esc(p.link)}" target="_blank" rel="noopener">${p.title.replace(/</g, '&lt;')}</a></h3>
           <p>${p.text.replace(/</g, '&lt;')}</p>
         </article>`).join('\n        ');
@@ -142,6 +141,24 @@ fs.writeFileSync(
 /assets/js/*
   Cache-Control: public, max-age=3600, must-revalidate
 `
+);
+
+/* ---------- sitemap ---------- */
+
+// Each page's canonical address is the single source for the sitemap.
+const urls = pages.map((page) => {
+  const m = fs.readFileSync(path.join(root, page), 'utf8').match(/rel="canonical" href="([^"]+)"/);
+  if (!m) throw new Error('no canonical address in ' + page);
+  return m[1];
+});
+fs.writeFileSync(
+  path.join(out, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u) => `  <url><loc>${u}</loc></url>\n`).join('') + '</urlset>\n'
+);
+fs.writeFileSync(
+  path.join(out, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', urls[0])}\n`
 );
 
 /* ---------- report ---------- */
